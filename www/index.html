@@ -91,6 +91,10 @@ details{border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin:6p
 .dots{display:flex;justify-content:center;align-items:center;gap:5px;margin:14px 0}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}.dots i.on{background:#f7b500;width:18px;border-radius:4px}
 .tn{display:flex;gap:8px}.tn button{flex:1;font:800 15px Vazirmatn,Tahoma;padding:10px;border-radius:12px;border:0;cursor:pointer}
 .tn .pv{background:rgba(255,255,255,.18);color:#fff}.tn .nx{background:#f7b500;color:#1b2a41}
+.qi{width:70px;text-align:center;font-weight:800;padding:6px}
+.ibox{position:relative;overflow:hidden}
+.voidmark{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-16deg);font:800 42px Vazirmatn,Tahoma;color:rgba(198,40,40,.4);border:5px solid rgba(198,40,40,.4);border-radius:10px;padding:2px 18px;white-space:nowrap;pointer-events:none}
+.sq{position:sticky;top:6px;z-index:5;box-shadow:0 0 0 8px var(--bg);margin:8px 0 14px}
 </style>
 </head>
 <body>
@@ -119,17 +123,18 @@ const cancelled=e=>e&&(e.name==='AbortError'||/cancel/i.test(String(e.message||e
 async function nShare(o){const P=CAP&&CAP.Plugins&&CAP.Plugins.Share;if(NATIVE&&P){await P.share(o);return true}return false}
 const KEY='aa_publications_v1';
 let S=null,tab='books',cart={};
-const DEF=[["الکلی های گمنام کوچک (جلد ساده)","کتاب",110000,0],["الکلی های گمنام متوسط ( جلد ساده )","کتاب",230000,0],["الکلی های گمنام وزیری (بزرگ ساده)","کتاب",280000,0],["الکلی های گمنام متوسط (جلد چرمی)","کتاب",350000,0],["الکلی هام گمنام کوچک ( جلد چرمی )","کتاب",250000,0],["دوازده قدم- دوازده سنت جدید (جلد ساده)","کتاب",230000,0],["هوشیار زیستن (جلد ساده)","کتاب",200000,0],["به باور رسیدن (جلد ساده)","کتاب",200000,0],["انجمن از دیدگاه بیل جیبی (ساده)","کتاب",120000,0],["بازتاب های روزانه ( جلد ساده)","کتاب",120000,0],["تجربه، نیرو، امید (جلد ساده)","کتاب",350000,0],["دکتر باب و پیشکسوتان (جلد ساده)","کتاب",380000,0],["الکلی های گمنام بالغ می شود (جلد ساده)","کتاب",500000,0],["زبان دل (جلد ساده)","کتاب",550000,0],["راهنمای خدمات انجمن (ساده)","کتاب",500000,0],["بزرگترین مسئولیت ما","کتاب",250000,0],["داستان پیدایش سنت های الکلی های گمنام","کتابچه",20000,0],["دوازده مفهوم برای خدمات جهانی","پمفلت خدماتی",10000,0],["سه گفتگو با جامعه پزشکی","کتابچه",100000,0],["یک تازه وارد می پرسد","پمفلت بهبودی",15000,0],["خوش آمدگو","پمفلت بهبودی",10000,0],["پنفلت هوشیار زیستن","پمفلت بهبودی",23000,0],["پرسش و پاسخ درباره راهنما","پمفلت بهبودی",30000,0],["آیا شما فکر میکنید متفاوت هستید ؟","پمفلت بهبودی",20000,0],["دارو در الکلی های گمنام","پمفلت بهبودی",10000,0],["راه های بسیار برای معنویت","پمفلت بهبودی",10000,0],["دیدگاه یک عضو نسبت به انجمن","پمفلت بهبودی",20000,0],["آیا در زندگی شما فرد الکلی وجود دارد ؟","پمفلت بهبودی",30000,0],["این الکلی های گمنام است","پمفلت بهبودی",30000,0],["چهل و چهار سؤال ( سوالات رایج )","پمفلت بهبودی",40000,0],["مقاله جک الکساندر","پمفلت بهبودی",15000,0],["آیا جمعیت الکلی های گمنام برای من است ؟","پمفلت بهبودی",30000,0],["آیا در محل کار شما الکلی وجود دارد ؟","پمفلت بهبودی",10000,0],["دوازده قدم در قالب تصویر","پمفلت بهبودی",10000,0],["جوانان در انجمن ( انجمن و جوانان )","پمفلت بهبودی",100000,0],["خیلی جوان","پمفلت بهبودی",40000,0],["پیامی برای نوجوانان","پمفلت بهبودی",15000,0],["انجمن برای الکلی های مسن هیچ وقت دیر نیست","پمفلت بهبودی",55000,0],["انجمن الکلی های گمنام برای بانوان","پمفلت بهبودی",35000,0],["انجمن برای الکلی های دارای نیازهای خاص","پمفلت بهبودی",10000,0],["گروه الکلی های گمنام (کتابچه گروه)","پمفلت خدماتی",35000,0],["تاریخچه کتاب الکلی های گمنام","پمفلت خدماتی",10000,0],["دوازده سنت در قالب تصویر","پمفلت خدماتی",10000,0],["موضوعات پیشنهادی برای بحث در جلسات","پمفلت خدماتی",6000,0],["درک مفهوم گمنامی","پمفلت خدماتی",10000,0],["خودیاری","پمفلت خدماتی",10000,0],["پنفلت خزانه دار گروه","پمفلت خدماتی",10000,0],["نماینده خدمات عمومی GSR","پمفلت خدماتی",20000,0],["مشارکت کردن در جلسات غیر از AA","پمفلت خدماتی",10000,0],["میراث خدماتی انجمن","پمفلت خدماتی",30000,0],["گریپ واین انجمن ولاوینا ( جلسات چاپی ما )","پمفلت خدماتی",10000,0],["چرخه عشق و خدمت","پمفلت خدماتی",10000,0],["پمفلت با دوستانمان صمیمی باشیم","پمفلت خدماتی",10000,0],["کتابچه معرفی نشریات (جدید)","پمفلت خدماتی",45000,0],["نحوه برگزاری یک جلسه تبادل نظر","پمفلت خدماتی",10000,0],["انجمن چه هست و چه نیست ؟","پمفلت خدماتی",10000,0],["اگر شما متخصص هستید ؟","پمفلت خدماتی",10000,0],["دستورالعمل های انجمن بایگانی","پمفلت خدماتی",10000,0],["دستورالعمل های انجمن اینترنت","پمفلت خدماتی",30000,0],["دستورالعمل های انجمن امور مالی","پمفلت خدماتی",30000,0],["دستورالعمل های انجمن همایش ها ، نشست ها و گرده همایی ها","پمفلت خدماتی",30000,0],["دفتر منشی جلسات بهبودی","دفتر اداری",500000,0],["دفتر منشی جلسات اداری","دفتر اداری",500000,0],["دفتر خزانه داری گروه","دفتر اداری",500000,0],["جلد فرمت جلسات (پک 7 عددی )","دفتر اداری",1750000,0],["کتاب کار اطلاعات عمومی","کتاب کار",160000,0],["مجله مسیر هوشیاری","مجله",90000,0],["دعا سایز کوچک","دعا",400,0],["دعای آرامش","دعا",25000,0],["دعای قدم سوم","دعا",25000,0],["دعای قدم هفتم","دعا",25000,0],["دعای قدم یازده","دعا",25000,0],["برگه تراز قدم 4 (رنجش)","برگه تراز",7000,0],["برگه تراز قدم 4 (ترس)","برگه تراز",7000,0],["برگه تراز قدم 4 (روابط خصوصی)","برگه تراز",7000,0]];
+const DEF=[["d68","دعا سایز کوچک","دعا",400,0],["d69","دعای آرامش","دعا",25000,0],["d70","دعای قدم سوم","دعا",25000,0],["d71","دعای قدم هفتم","دعا",25000,0],["d72","دعای قدم یازده","دعا",25000,0],["d73","برگه تراز قدم 4 (رنجش)","برگه تراز",7000,0],["d74","برگه تراز قدم 4 (ترس)","برگه تراز",7000,0],["d75","برگه تراز قدم 4 (روابط خصوصی)","برگه تراز",7000,0],["d20","یک تازه وارد می پرسد","پمفلت بهبودی",15000,0],["d21","خوش آمدگو","پمفلت بهبودی",10000,0],["d22","پنفلت هوشیار زیستن","پمفلت بهبودی",23000,0],["d23","پرسش و پاسخ درباره راهنما","پمفلت بهبودی",30000,0],["d24","آیا شما فکر میکنید متفاوت هستید ؟","پمفلت بهبودی",20000,0],["d25","دارو در الکلی های گمنام","پمفلت بهبودی",10000,0],["d26","راه های بسیار برای معنویت","پمفلت بهبودی",10000,0],["d27","دیدگاه یک عضو نسبت به انجمن","پمفلت بهبودی",20000,0],["d28","آیا در زندگی شما فرد الکلی وجود دارد ؟","پمفلت بهبودی",30000,0],["d29","این الکلی های گمنام است","پمفلت بهبودی",30000,0],["d30","چهل و چهار سؤال ( سوالات رایج )","پمفلت بهبودی",40000,0],["d31","مقاله جک الکساندر","پمفلت بهبودی",15000,0],["d32","آیا جمعیت الکلی های گمنام برای من است ؟","پمفلت بهبودی",30000,0],["d33","آیا در محل کار شما الکلی وجود دارد ؟","پمفلت بهبودی",10000,0],["d34","دوازده قدم در قالب تصویر","پمفلت بهبودی",10000,0],["d35","جوانان در انجمن ( انجمن و جوانان )","پمفلت بهبودی",100000,0],["d36","خیلی جوان","پمفلت بهبودی",40000,0],["d37","پیامی برای نوجوانان","پمفلت بهبودی",15000,0],["d38","انجمن برای الکلی های مسن هیچ وقت دیر نیست","پمفلت بهبودی",55000,0],["d39","انجمن الکلی های گمنام برای بانوان","پمفلت بهبودی",35000,0],["d40","انجمن برای الکلی های دارای نیازهای خاص","پمفلت بهبودی",10000,0],["d41","گروه الکلی های گمنام (کتابچه گروه)","پمفلت خدماتی",35000,0],["d42","تاریخچه کتاب الکلی های گمنام","پمفلت خدماتی",10000,0],["d18","دوازده مفهوم برای خدمات جهانی","پمفلت خدماتی",10000,0],["d43","دوازده سنت در قالب تصویر","پمفلت خدماتی",10000,0],["d44","موضوعات پیشنهادی برای بحث در جلسات","پمفلت خدماتی",6000,0],["d45","درک مفهوم گمنامی","پمفلت خدماتی",10000,0],["d46","خودیاری","پمفلت خدماتی",10000,0],["d47","پنفلت خزانه دار گروه","پمفلت خدماتی",10000,0],["d48","نماینده خدمات عمومی GSR","پمفلت خدماتی",20000,0],["d49","مشارکت کردن در جلسات غیر از AA","پمفلت خدماتی",10000,0],["d50","میراث خدماتی انجمن","پمفلت خدماتی",30000,0],["d51","گریپ واین انجمن ولاوینا ( جلسات چاپی ما )","پمفلت خدماتی",10000,0],["d52","چرخه عشق و خدمت","پمفلت خدماتی",10000,0],["d53","پمفلت با دوستانمان صمیمی باشیم","پمفلت خدماتی",10000,0],["d54","کتابچه معرفی نشریات (جدید)","پمفلت خدماتی",45000,0],["d55","نحوه برگزاری یک جلسه تبادل نظر","پمفلت خدماتی",10000,0],["d56","انجمن چه هست و چه نیست ؟","پمفلت خدماتی",10000,0],["d57","اگر شما متخصص هستید ؟","پمفلت خدماتی",10000,0],["d58","دستورالعمل های انجمن بایگانی","پمفلت خدماتی",10000,0],["d59","دستورالعمل های انجمن اینترنت","پمفلت خدماتی",30000,0],["d60","دستورالعمل های انجمن امور مالی","پمفلت خدماتی",30000,0],["d61","دستورالعمل های انجمن همایش ها ، نشست ها و گرده همایی ها","پمفلت خدماتی",30000,0],["d17","داستان پیدایش سنت های الکلی های گمنام","کتابچه",20000,0],["d76","کتابچه دوازده مفهوم برای خدمات جهانی","کتابچه",20000,0],["d19","سه گفتگو با جامعه پزشکی","کتابچه",100000,0],["d1","الکلی های گمنام کوچک (جلد ساده)","کتاب",110000,0],["d5","الکلی هام گمنام کوچک ( جلد چرمی )","کتاب",250000,0],["d2","الکلی های گمنام متوسط ( جلد ساده )","کتاب",230000,0],["d4","الکلی های گمنام متوسط (جلد چرمی)","کتاب",350000,0],["d3","الکلی های گمنام وزیری (بزرگ ساده)","کتاب",280000,0],["d6","دوازده قدم- دوازده سنت جدید (جلد ساده)","کتاب",230000,0],["d7","هوشیار زیستن (جلد ساده)","کتاب",200000,0],["d8","به باور رسیدن (جلد ساده)","کتاب",200000,0],["d9","انجمن از دیدگاه بیل جیبی (ساده)","کتاب",120000,0],["d10","بازتاب های روزانه ( جلد ساده)","کتاب",120000,0],["d11","تجربه، نیرو، امید (جلد ساده)","کتاب",350000,0],["d12","دکتر باب و پیشکسوتان (جلد ساده)","کتاب",380000,0],["d13","الکلی های گمنام بالغ می شود (جلد ساده)","کتاب",500000,0],["d14","زبان دل (جلد ساده)","کتاب",550000,0],["d15","راهنمای خدمات انجمن (ساده)","کتاب",500000,0],["d16","بزرگترین مسئولیت ما","کتاب",250000,0],["d62","دفتر منشی جلسات بهبودی","دفتر اداری",500000,0],["d63","دفتر منشی جلسات اداری","دفتر اداری",500000,0],["d64","دفتر خزانه داری گروه","دفتر اداری",500000,0],["d65","جلد فرمت جلسات (پک 7 عددی )","دفتر اداری",1750000,0],["d66","کتاب کار اطلاعات عمومی","کتاب کار",160000,0],["d67","مجله مسیر هوشیاری","مجله",90000,0]];
+const DEFV=1;
 function load(){
   try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
   if(!S){
-    S={books:DEF.map((r,i)=>({id:'d'+(i+1),name:r[0],desc:r[1],price:r[2],stock:0,min:r[3],base:0,rs:[],t:0})),sales:[],start:0,seq:1,bid:1};
+    S={books:DEF.map(r=>({id:r[0],name:r[1],desc:r[2],price:r[3],stock:0,min:r[4],base:0,rs:[],t:0})),sales:[],start:0,seq:1,bid:1,defV:DEFV};
   }
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-const low=b=>b.stock<=b.min;
+const low=b=>b.stock<b.min;
 const purchSpent=()=>S.purch.filter(o=>o.status==='received').reduce((a,o)=>a+o.rtotal,0);
-const salesTot=()=>S.sales.reduce((a,s)=>a+s.total,0);
+const salesTot=()=>S.sales.filter(s=>!s.void).reduce((a,s)=>a+s.total,0);
 const cash=()=>(S.cash0||0)+salesTot()-purchSpent();
 const inv=()=>S.books.reduce((a,b)=>a+b.stock*b.price,0);
 const qs={books:'',sale:'',purchase:''};
@@ -145,10 +150,15 @@ function mig(x){
   x.books.forEach(b=>{b.id=String(b.id);b.rs=b.rs||[];b.base=b.stock+(sold[b.id]||0);b.t=b.t||0});
   x.dead=x.dead||{};x.mig2=1;
 }
-function recalc(){const sold={};S.sales.forEach(s=>s.items.forEach(i=>sold[i.id]=(sold[i.id]||0)+i.qty));
+function recalc(){const sold={};S.sales.forEach(s=>!s.void&&s.items.forEach(i=>sold[i.id]=(sold[i.id]||0)+i.qty));
   const got={};S.purch.forEach(o=>o.status==='received'&&o.rec.forEach(i=>got[i.id]=(got[i.id]||0)+i.qty));
   S.books.forEach(b=>b.stock=b.base+b.rs.reduce((a,r)=>a+r.q,0)-(sold[b.id]||0)+(got[b.id]||0))}
-function ensure(){S.seller=S.seller||{name:"",phone:"",card:"",sheba:""};S.purch=S.purch||[];S.pseq=S.pseq||1;S.pfx=S.pfx||['الف','ب','پ','ت','ج','چ'][Math.floor(Math.random()*6)];mig(S);recalc()}
+function syncDefaults(){
+  const have=new Set(S.books.map(b=>b.id)),names=new Set(S.books.map(b=>norm(b.name)));
+  DEF.forEach(r=>{if(have.has(r[0])||S.dead[r[0]]||names.has(norm(r[1])))return;S.books.push({id:r[0],name:r[1],desc:r[2],price:r[3],stock:0,min:r[4],base:0,rs:[],t:0})});
+  const ord={};DEF.forEach((r,i)=>ord[norm(r[1])]=i);const rk=b=>{const k=ord[norm(b.name)];return k==null?1e6:k};
+  S.books=S.books.map((b,i)=>[b,i]).sort((a,b)=>rk(a[0])-rk(b[0])||a[1]-b[1]).map(x=>x[0])}
+function ensure(){S.dead=S.dead||{};if((S.defV||0)<DEFV){syncDefaults();S.defV=DEFV}S.seller=S.seller||{name:"",phone:"",card:"",sheba:""};S.purch=S.purch||[];S.pseq=S.pseq||1;S.pfx=S.pfx||['الف','ب','پ','ت','ج','چ'][Math.floor(Math.random()*6)];mig(S);recalc()}
 let buyer={name:"",phone:""};
 function render(){ensure();
   const tabs=[['books','نشریات'],['sale','فروش'],['purchase','خرید'],['invoices','فاکتورها'],['report','گزارش'],['settings','تنظیمات']];
@@ -169,13 +179,13 @@ function vSale(){
   const items=S.books.filter(b=>cart[b.id]>0);
   const total=items.reduce((a,b)=>a+cart[b.id]*b.price,0);
   const l=mb('sale').map(b=>`<div class="card"><div class="row"><div><div class="t">${esc(b.name)}</div><div class="m">${fa(b.price)} تومان | موجودی ${fa(b.stock)}</div></div>
-    <div class="qty"><button onclick="qty('${b.id}',-1)">−</button><b>${fa(cart[b.id]||0)}</b><button onclick="qty('${b.id}',1)">+</button></div></div></div>`).join('');
-  return `<div class="card"><div class="t">مشخصات خریدار (الزامی)</div><label>نام و نام خانوادگی</label><input value="${esc(buyer.name)}" oninput="buyer.name=this.value"><label>شماره تلفن</label><input inputmode="tel" value="${esc(buyer.phone)}" oninput="buyer.phone=this.value"></div>`+sq('sale')+'<div id="lst">'+l+'</div>'+`<div class="sum"><div class="row"><span>جمع فاکتور</span><span class="big">${fa(total)} تومان</span></div>
-    <div class="btns"><button class="b" style="flex:1" ${total?'':'disabled style="opacity:.4;flex:1"'} onclick="sell()">صدور فاکتور</button></div></div>`;
+    <div class="qty"><button onclick="qty('${b.id}',-1)">−</button><input class="qi" inputmode="numeric" value="${fa(cart[b.id]||0)}" oninput="qin('${b.id}',this.value,'sale',this)" onfocus="this.select()"><button onclick="qty('${b.id}',1)">+</button></div></div></div>`).join('');
+  return `<div class="card"><div class="t">مشخصات خریدار (الزامی)</div><label>نام و نام خانوادگی</label><input value="${esc(buyer.name)}" oninput="buyer.name=this.value"><label>شماره تلفن</label><input inputmode="tel" value="${esc(buyer.phone)}" oninput="buyer.phone=this.value"></div>`+sq('sale')+'<div id="lst">'+l+'</div>'+`<div class="sum"><div class="row"><span>جمع فاکتور</span><span class="big" id="stot">${fa(total)} تومان</span></div>
+    <div class="btns"><button class="b" style="flex:1" onclick="sell()">صدور فاکتور</button></div></div>`;
 }
 function vInvoices(){
   if(!S.sales.length)return '<div class="empty">هنوز فاکتوری صادر نشده است.</div>';
-  return [...S.sales].reverse().map(s=>`<div class="card" onclick="showInv('${s.id}')" style="cursor:pointer"><div class="row"><span class="t">فاکتور ${esc(s.no)} | ${esc((s.buyer||{}).name||'')}</span><span>${fa(s.total)} تومان</span></div><div class="m">${esc(s.date)}</div></div>`).join('');
+  return [...S.sales].reverse().map(s=>`<div class="card" onclick="showInv('${s.id}')" style="cursor:pointer"><div class="row"><span class="t">فاکتور ${esc(s.no)} | ${esc((s.buyer||{}).name||'')}${s.void?' (باطل‌شده)':''}</span><span style="${s.void?'text-decoration:line-through;opacity:.6':''}">${fa(s.total)} تومان</span></div><div class="m">${esc(s.date)}</div></div>`).join('');
 }
 function vReport(){
   const c=cash(),i=inv(),diff=c+i-S.start-(S.cash0||0),lows=S.books.filter(low);
@@ -196,14 +206,14 @@ function sell(){
   const bn=buyer.name.trim(),bp=en(buyer.phone);
   if(!bn||bp.length<7){toast('نام و شماره تلفن خریدار را وارد کنید. بدون آن فاکتور صادر نمی‌شود.');return}
   const items=S.books.filter(b=>cart[b.id]>0).map(b=>({name:b.name,qty:cart[b.id],price:b.price,id:b.id}));
-  if(!items.length)return;
+  if(!items.length){toast('حداقل یک نشریه انتخاب کنید.');return}
   const K=rid('s'),s={k:K,id:K,ts:Date.now(),no:S.pfx+'-'+S.seq,date:new Date().toLocaleString('fa-IR'),items,total:items.reduce((a,i)=>a+i.qty*i.price,0),buyer:{name:bn,phone:bp},seller:{...k}};
   S.seq++;S.sales.push(s);cart={};buyer={name:'',phone:''};save();render();showInv(s.id);
 }
 function fmtCard(c){return String(c||'').replace(/(\d{4})(?=\d)/g,'$1 ')}
 function invHTML(s,scr){
   const k=s.seller||{},b=s.buyer||{name:'-',phone:'-'};
-  return `<div id="ibox" class="ibox"><div style="text-align:center;font-weight:800;font-size:17px">فاکتور فروش نشریات</div><div style="text-align:center;font-size:13px">انجمن الکلی‌های گمنام${k.unit?' | '+esc(k.unit):''}</div>
+  return `<div id="ibox" class="ibox">${s.void?'<div class="voidmark">باطل شده</div>':''}<div style="text-align:center;font-weight:800;font-size:17px">فاکتور فروش نشریات</div><div style="text-align:center;font-size:13px">انجمن الکلی‌های گمنام${k.unit?' | '+esc(k.unit):''}</div>
   <div class="irow"><span>شماره: ${esc(s.no)}</span><span>${esc(s.date)}</span></div>
   <div class="ibl"><b>خریدار:</b> ${esc(b.name)}<br>تلفن: <span dir="ltr">${esc(b.phone)}</span></div>
   <table><tr><th>عنوان</th><th>تعداد</th><th>قیمت</th><th>جمع</th></tr>${s.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${fa(i.qty)}</td><td>${fa(i.price)}</td><td>${fa(i.qty*i.price)}</td></tr>`).join('')}</table>
@@ -212,7 +222,7 @@ function invHTML(s,scr){
 }
 function showInv(id){
   const s=S.sales.find(x=>x.id===id);
-  open(invHTML(s,true)+`<div class="btns"><button class="b" onclick="shareText('${id}')">ارسال متن</button><button class="b" onclick="shareImg('${id}')">عکس</button><button class="b" onclick="sharePdf('${id}')">PDF</button><button class="b o" onclick="closeM()">بستن</button></div><p class="m">برای کپی‌شدن شماره کارت در پیام‌رسان، «ارسال متن» را بزنید.</p>`);
+  open(invHTML(s,true)+`<div class="btns"><button class="b" onclick="shareText('${id}')">ارسال متن</button><button class="b" onclick="shareImg('${id}')">عکس</button><button class="b" onclick="sharePdf('${id}')">PDF</button>${s.void?'':`<button class="b o" onclick="editSale('${id}')">ویرایش</button><button class="b r" onclick="voidSale('${id}')">ابطال</button>`}<button class="b o" onclick="closeM()">بستن</button></div><p class="m">برای کپی‌شدن شماره کارت در پیام‌رسان، «ارسال متن» را بزنید.</p>`);
 }
 function invText(s){const k=s.seller||{},b=s.buyer||{};
   return `فاکتور نشریات انجمن الکلی‌های گمنام${k.unit?' - '+k.unit:''}\nشماره ${s.no} | ${s.date}\nخریدار: ${b.name} | ${b.phone}\n`+s.items.map(i=>`- ${i.name} × ${i.qty} = ${i.qty*i.price}`).join('\n')+`\nمبلغ قابل پرداخت: ${s.total} تومان\n\nشماره کارت: ${k.card}\nبه نام: ${k.name}${k.sheba?'\nشبا: '+k.sheba:''}\nتلفن: ${k.phone}`}
@@ -233,11 +243,11 @@ async function outFile(b,name,type){
   toast('این دستگاه اجازه ارسال یا ذخیره فایل نمی‌دهد.')}
 async function snap(){if(!window.html2canvas){toast('کتابخانه تصویر بارگذاری نشد. اینترنت را بررسی کنید.');return null}
   toast('در حال ساخت فایل...');return html2canvas($('#ibox'),{scale:2,backgroundColor:'#ffffff',ignoreElements:e=>e.classList&&e.classList.contains('nocap')})}
-async function shareImg(id){const s=S.sales.find(x=>x.id===id)||S.purch.find(x=>x.id===id),c=await snap();if(!c)return;c.toBlob(b=>outFile(b,'invoice-'+s.no+'.jpg','image/jpeg'),'image/jpeg',0.92)}
+async function shareImg(id){const s=S.sales.find(x=>x.id===id)||S.purch.find(x=>x.id===id),c=await snap();if(!c)return;c.toBlob(b=>outFile(b,fname(s,'jpg'),'image/jpeg'),'image/jpeg',0.92)}
 async function sharePdf(id){const s=S.sales.find(x=>x.id===id)||S.purch.find(x=>x.id===id),c=await snap();if(!c)return;
   if(!window.jspdf){toast('کتابخانه PDF بارگذاری نشد.');return}
   const w=190,ih=c.height*w/c.width,pdf=new window.jspdf.jsPDF({unit:'mm',format:[210,Math.max(148,ih+20)]});
-  pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',10,10,w,ih);outFile(pdf.output('blob'),'invoice-'+s.no+'.pdf','application/pdf')}
+  pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',10,10,w,ih);outFile(pdf.output('blob'),fname(s,'pdf'),'application/pdf')}
 function vSettings(){const k=S.seller;
   return `<div class="card"><div class="t">اطلاعات مسئول نشریات (فروشنده)</div><div class="m">در هر فاکتور درج می‌شود.</div>
   <label>نام و نام خانوادگی</label><input id="s1" value="${esc(k.name)}">
@@ -284,7 +294,7 @@ function applyImp(merge){
       const rs=new Map(m.rs.map(r=>[r.k,r]));o.rs.forEach(r=>rs.set(r.k,r));m.rs=[...rs.values()];
       if((o.t||0)>(m.t||0))Object.assign(m,{name:o.name,desc:o.desc,price:o.price,min:o.min,base:o.base,t:o.t})});
     S.books=S.books.filter(b=>!S.dead[b.id]);
-    const sk=new Set(S.sales.map(s=>s.k));d.sales.forEach(s=>{if(!sk.has(s.k))S.sales.push(s)});
+    const sm=new Map(S.sales.map(s=>[s.k,s]));d.sales.forEach(o=>{const m=sm.get(o.k);if(!m){S.sales.push(o);return}if((o.void&&!m.void)||(!!o.void===!!m.void&&(o.t||0)>(m.t||0)))Object.assign(m,o)});
     S.sales.sort((a,b)=>(a.ts||0)-(b.ts||0));
     const pr={pending:0,void:1,received:2},pm=new Map(S.purch.map(o=>[o.k,o]));
     (d.purch||[]).forEach(o=>{const m=pm.get(o.k);if(!m){S.purch.push(o);return}if(pr[o.status]>pr[m.status]||(pr[o.status]===pr[m.status]&&(o.t||0)>(m.t||0)))Object.assign(m,o)});
@@ -304,12 +314,12 @@ function pq(id,d){pcart[id]=Math.max(0,(pcart[id]||0)+d);render()}
 function vPurchase(){
   const pend=S.purch.filter(o=>o.status==='pending'),done=S.purch.filter(o=>o.status==='received').reverse();
   const pl=pend.map(o=>`<div class="card"><div class="row"><span class="t">${esc(o.no)}</span><span>${fa(o.total)} تومان</span></div><div class="m">${esc(o.date)} | ${fa(o.items.length)} عنوان | در انتظار دریافت</div><div class="btns"><button class="b" onclick="recvForm('${o.id}')">دریافت کالا</button><button class="b o" onclick="editPO('${o.id}')">اصلاح</button><button class="b o" onclick="showPO('${o.id}')">نمایش و ارسال</button><button class="b r" onclick="voidPO('${o.id}')">لغو</button></div></div>`).join('');
-  const rows=mb('purchase').map(b=>`<div class="card"><div class="row"><div><div class="t">${esc(b.name)}</div><div class="m">${fa(b.price)} تومان | موجودی ${fa(b.stock)}${low(b)?' | نیاز به سفارش':''}</div></div><div class="qty"><button onclick="pq('${b.id}',-1)">−</button><b>${fa(pcart[b.id]||0)}</b><button onclick="pq('${b.id}',1)">+</button></div></div></div>`).join('');
+  const rows=mb('purchase').map(b=>`<div class="card"><div class="row"><div><div class="t">${esc(b.name)}</div><div class="m">${fa(b.price)} تومان | موجودی ${fa(b.stock)}${low(b)?' | نیاز به سفارش':''}</div></div><div class="qty"><button onclick="pq('${b.id}',-1)">−</button><input class="qi" inputmode="numeric" value="${fa(pcart[b.id]||0)}" oninput="qin('${b.id}',this.value,'purchase',this)" onfocus="this.select()"><button onclick="pq('${b.id}',1)">+</button></div></div></div>`).join('');
   const hist=done.map(o=>`<div class="card" onclick="showPO('${o.id}')" style="cursor:pointer"><div class="row"><span class="t">${esc(o.no)}</span><span>${fa(o.rtotal)} تومان</span></div><div class="m">دریافت‌شده: ${esc(o.rdate)}</div></div>`).join('');
   return `<div class="card"><div class="m">موجودی نقدی صندوق (سقف خرید)</div><div class="big" style="color:var(--gn)">${fa(cash())} تومان</div></div>`
    +(pend.length?`<div class="t" style="margin:6px 0">درخواست‌های در انتظار دریافت</div>`+pl:'')
    +`<div class="t" style="margin:10px 0 6px">${editP?'اصلاح درخواست '+esc(pget(editP).no):'درخواست خرید جدید'}</div>`+sq('purchase')+'<div id="lst">'+rows+'</div>'
-   +`<div class="sum"><div class="row"><span>جمع درخواست</span><span class="big">${fa(pTot())} تومان</span></div><div class="btns"><button class="b" style="flex:1" onclick="issuePO()">${editP?'ذخیره اصلاحات':'صدور درخواست خرید'}</button>${editP?'<button class="b o" onclick="cancelEdit()">انصراف</button>':''}</div></div>`
+   +`<div class="sum"><div class="row"><span>جمع درخواست</span><span class="big" id="ptot">${fa(pTot())} تومان</span></div><div class="btns"><button class="b" style="flex:1" onclick="issuePO()">${editP?'ذخیره اصلاحات':'صدور درخواست خرید'}</button>${editP?'<button class="b o" onclick="cancelEdit()">انصراف</button>':''}</div></div>`
    +(done.length?`<div class="t" style="margin:14px 0 6px">خریدهای دریافت‌شده</div>`+hist:'');
 }
 function issuePO(){
@@ -324,7 +334,7 @@ function issuePO(){
 }
 function editPO(id){const o=pget(id);editP=id;pcart={};o.items.forEach(i=>pcart[i.id]=i.qty);render();$('#main').scrollTop=9999}
 function cancelEdit(){editP=null;pcart={};render()}
-function voidPO(id){if(!confirm('این درخواست خرید لغو شود؟'))return;const o=pget(id);o.status='void';o.t=Date.now();save();render()}
+function voidPO(id){ask('این درخواست خرید لغو شود؟',()=>{const o=pget(id);o.status='void';o.t=Date.now();save();render()})}
 function poHTML(o){
   const k=S.seller,rec=o.status==='received',items=rec?o.rec:o.items,tot=rec?o.rtotal:o.total;
   return `<div id="ibox" class="ibox"><div style="text-align:center;font-weight:800;font-size:17px">درخواست خرید نشریات</div><div style="text-align:center;font-size:13px">انجمن الکلی‌های گمنام${k.unit?' | '+esc(k.unit):''}</div>
@@ -369,7 +379,7 @@ const jk=s=>{const m=String(s||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.
 const jtoday=()=>new Date().toLocaleDateString('fa-IR-u-nu-latn');
 function rpSet(k){const t=jtoday().split('/');if(k==='all')rp={from:'',to:''};else if(k==='today')rp={from:t.join('/'),to:t.join('/')};else rp={from:t[0]+'/'+t[1]+'/1',to:t.join('/')};render()}
 function rptData(){const f=jk(rp.from),t=jk(rp.to),ok=k=>(!f||k>=f)&&(!t||k<=t);
-  const ss=S.sales.filter(s=>ok(jk(s.date))),pp=S.purch.filter(o=>o.status==='received'&&ok(jk(o.rdate)));
+  const ss=S.sales.filter(s=>!s.void&&ok(jk(s.date))),pp=S.purch.filter(o=>o.status==='received'&&ok(jk(o.rdate)));
   const by={};ss.forEach(s=>s.items.forEach(i=>{const e=by[i.name]=by[i.name]||{q:0,v:0};e.q+=i.qty;e.v+=i.qty*i.price}));
   return{ss,pp,by,st:ss.reduce((a,s)=>a+s.total,0),pt:pp.reduce((a,o)=>a+o.rtotal,0),sq:ss.reduce((a,s)=>a+s.items.reduce((x,i)=>x+i.qty,0),0),pq:pp.reduce((a,o)=>a+o.rec.reduce((x,i)=>x+i.qty,0),0)}}
 function rptCard(){const r=rptData();
@@ -390,9 +400,9 @@ const TS=[
 {t:'خوش آمدید',x:'این برنامه موجودی نشریات، فروش، خرید و صندوق را برایتان نگه می‌دارد. در چند دقیقه یاد می‌گیرید چطور از آن استفاده کنید. هر وقت خواستید «خروج» را بزنید. با ورق زدن به چپ و راست یا دکمه‌ها بین مرحله‌ها حرکت کنید.'},
 {t:'اطلاعات خودتان را ثبت کنید',tab:'settings',x:'در تب «تنظیمات» نام، تلفن، نام واحد (مثلاً گروه صبح نبوت یا کمیته نشریات ناحیه 8) و شماره کارت بانکی خود را بنویسید. شماره شبا اختیاری است. این اطلاعات در هر فاکتور برای خریدار درج می‌شود. بدون آن فاکتور صادر نمی‌شود.'},
 {t:'نشریات را وارد کنید',tab:'books',x:'در تب «نشریات» با «نشریه جدید»، نام، قیمت، موجودی و حداقل موجودی را بنویسید. اگر تعداد زیاد است، در «تنظیمات» قالب اکسل را بگیرید، پر کنید و وارد کنید.'},
-{t:'نقطه سفارش',tab:'books',x:'وقتی موجودی یک نشریه به حداقل برسد یا کمتر شود، کارت آن قرمز می‌شود. یعنی وقت خرید است. حداقل موجودی را برای هر نشریه خودتان تعیین می‌کنید.'},
+{t:'نقطه سفارش',tab:'books',x:'وقتی موجودی یک نشریه از حداقل موجودی کمتر شود، کارت آن قرمز می‌شود. یعنی وقت خرید است. مثلاً با حداقل ۵، از موجودی ۴ هشدار شروع می‌شود. حداقل موجودی را برای هر نشریه خودتان تعیین می‌کنید.'},
 {t:'ثبت فروش',tab:'sale',x:'در تب «فروش» ابتدا نام و تلفن خریدار را بنویسید (الزامی است). تعداد هر نشریه را با + و − مشخص کنید و «صدور فاکتور» را بزنید. موجودی خودکار کم می‌شود و مبلغ به صندوق اضافه می‌شود. با کادر جستجو بالای لیست، نشریه را سریع پیدا کنید.'},
-{t:'ارسال فاکتور',tab:'invoices',x:'بعد از صدور، فاکتور باز می‌شود. «ارسال متن» را بزنید تا خریدار بتواند شماره کارت را کپی کند. «عکس» و «PDF» هم هست. فهرست پیام‌رسان‌ها باز می‌شود و هر کدام را بخواهید انتخاب می‌کنید.'},
+{t:'ارسال فاکتور',tab:'invoices',x:'بعد از صدور، فاکتور باز می‌شود. «ارسال متن» را بزنید تا خریدار بتواند شماره کارت را کپی کند. «عکس» و «PDF» هم هست. فهرست پیام‌رسان‌ها باز می‌شود و هر کدام را بخواهید انتخاب می‌کنید. اگر فاکتور اشتباه شد، «ویرایش» یا «ابطال» را بزنید.'},
 {t:'درخواست خرید',tab:'purchase',x:'در تب «خرید»، نشریه‌هایی را که می‌خواهید سفارش دهید انتخاب کنید و «صدور درخواست خرید» را بزنید. جمع درخواست نمی‌تواند از موجودی نقدی صندوق بیشتر باشد. تا قبل از دریافت کالا می‌توانید آن را اصلاح یا لغو کنید و برای دفتر مرکزی بفرستید.'},
 {t:'دریافت کالا',tab:'purchase',x:'وقتی کتاب‌ها رسید، «دریافت کالا» را بزنید. تعداد واقعی دریافتی را بنویسید (برای نرسیده‌ها صفر). با تأیید، موجودی بالا می‌رود و مبلغ آن از صندوق کم می‌شود.'},
 {t:'گزارش',tab:'report',x:'در تب «گزارش» موجودی صندوق، ارزش انبار و تنخواه اولیه را می‌بینید. اگر از قبل پول نقد دارید، در «موجودی نقدی اول دوره» ثبت کنید. برای هر بازه زمانی (مثلاً این ماه) گزارش بگیرید و با «خروجی اکسل» ذخیره کنید.'},
@@ -407,10 +417,10 @@ function drawTour(){const s=TS[ti];if(s.tab&&tab!==s.tab){tab=s.tab;render()}
 $('#tour').addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
 $('#tour').addEventListener('touchend',e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(dx)>50)tourGo(dx<0?1:-1)});
 document.addEventListener('keydown',e=>{if(!$('#tour').classList.contains('show'))return;if(e.key==='ArrowLeft')tourGo(1);if(e.key==='ArrowRight')tourGo(-1);if(e.key==='Escape')endTour()});
-const PH={books:'فهرست نشریات و موجودی آن‌هاست. کارت قرمز یعنی موجودی به حداقل رسیده. «شارژ انبار» فقط تعداد را بالا می‌برد و از صندوق چیزی کم نمی‌کند. برای خرید رسمی از بخش «خرید» استفاده کنید.',
+const PH={books:'فهرست نشریات و موجودی آن‌هاست. کارت قرمز یعنی موجودی از حداقل موجودی کمتر شده. «شارژ انبار» فقط تعداد را بالا می‌برد و از صندوق چیزی کم نمی‌کند. برای خرید رسمی از بخش «خرید» استفاده کنید.',
 sale:'نام و تلفن خریدار الزامی است. نشریه‌ها را انتخاب کنید و فاکتور صادر کنید. تعداد بیشتر از موجودی قابل انتخاب نیست.',
 purchase:'درخواست خرید بسازید، تا قبل از دریافت اصلاحش کنید و بعد «دریافت کالا» بزنید. مبلغ دریافتی از صندوق کم می‌شود و نمی‌تواند از موجودی صندوق بیشتر باشد.',
-invoices:'فهرست فاکتورهای صادرشده. روی هر کدام بزنید تا ببینید و دوباره بفرستید.',
+invoices:'فهرست فاکتورهای صادرشده. روی هر کدام بزنید تا ببینید، دوباره بفرستید، ویرایش کنید یا باطل کنید.',
 report:'وضعیت صندوق و انبار، موجودی نقدی اول دوره، گزارش بازه زمانی و خروجی اکسل.',
 settings:'اطلاعات فروشنده، ورود فهرست نشریات از اکسل، و همگام‌سازی با بازو.'};
 const HT=[['اولین بار چه کنم؟','۱) در «تنظیمات» اطلاعات خودتان را ثبت کنید. ۲) نشریات را وارد کنید (دستی یا با اکسل). ۳) تنخواه اولیه را در «گزارش» بررسی کنید. حالا آماده فروش هستید.'],
@@ -420,12 +430,36 @@ const HT=[['اولین بار چه کنم؟','۱) در «تنظیمات» اطل
 ['گزارش و اکسل','در تب «گزارش»، تاریخ شروع و پایان را بنویسید (مثل 1405/08/01) و «نمایش» را بزنید. «خروجی اکسل» فایل کامل می‌سازد.'],
 ['همگام‌سازی با بازو','«ارسال تغییرات» را بزنید و فایل را بفرستید. گیرنده با «ادغام» آن را دریافت می‌کند. هر فایل کدی دارد (مثل 2026.11.22-A) تا فایل قدیمی را دوباره دریافت نکنید.'],
 ['پشتیبان‌گیری','اطلاعات فقط روی همین گوشی است. هر چند وقت «ارسال تغییرات» را بزنید و فایل را نزد خودتان نگه دارید.']];
-const HQ=[['اگر برنامه را حذف کنم چه می‌شود؟','همه اطلاعات از بین می‌رود. قبلاً «ارسال تغییرات» را بزنید و فایل را نگه دارید.'],
+const HQ=[['اگر فاکتور اشتباه صادر شد چه کنم؟','روی فاکتور بزنید و «ویرایش» یا «ابطال» را انتخاب کنید. با ابطال، موجودی نشریات و صندوق اصلاح می‌شود و فاکتور با نشانه «باطل‌شده» در فهرست می‌ماند. ابطال و ویرایش هم با همگام‌سازی به بازو می‌رسد.'],['اگر برنامه را حذف کنم چه می‌شود؟','همه اطلاعات از بین می‌رود. قبلاً «ارسال تغییرات» را بزنید و فایل را نگه دارید.'],
 ['موجودی منفی شد، یعنی چه؟','یعنی بعد از ادغام، از یک نشریه بیشتر از موجودی فروخته شده. موجودی واقعی را شمارش و با «ویرایش» اصلاح کنید.'],
 ['چرا نمی‌توانم خرید ثبت کنم؟','مبلغ از موجودی نقدی صندوق بیشتر است.'],
 ['فایل ارسال نشد.','از «ارسال به‌صورت متن» استفاده کنید.']];
 function showHelp(){const d=a=>a.map(([q,t])=>`<details><summary>${q}</summary><p>${t}</p></details>`).join('');
   open(`<h3 style="margin:0 0 10px">راهنما</h3><button class="b" style="width:100%" onclick="startTour()">شروع آموزش مرحله‌ای</button><div class="card" style="margin-top:10px"><div class="t">راهنمای این صفحه</div><div>${PH[tab]}</div></div><div class="t">موضوعات</div>${d(HT)}<div class="t" style="margin-top:10px">سؤال‌های رایج</div>${d(HQ)}<div class="btns"><button class="b o" onclick="closeM()">بستن</button></div>`)}
+
+const fname=(s,e)=>{const c=x=>String(x||'').replace(/[\\/:*?"<>|\s]+/g,'-').slice(0,30);return (s.buyer?'فاکتور-'+c(s.no)+'-'+c(s.buyer.name):'درخواست-خرید-'+c(s.no))+'.'+e};
+let askFn=null;
+function ask(msg,fn){askFn=fn;open(`<p style="margin:0 0 12px">${msg}</p><div class="btns"><button class="b r" onclick="closeM();askFn&&askFn()">بله</button><button class="b o" onclick="closeM()">انصراف</button></div>`)}
+const cTot=()=>S.books.reduce((a,b)=>a+(cart[b.id]||0)*b.price,0);
+function qin(id,v,t,el){const b=S.books.find(x=>x.id===id);let n=num(v);
+  if(t==='sale'&&n>b.stock){n=Math.max(0,b.stock);el.value=fa(n);toast('حداکثر موجودی این نشریه: '+fa(b.stock))}
+  if(t==='sale')cart[id]=n;else pcart[id]=n;
+  const x=$(t==='sale'?'#stot':'#ptot');if(x)x.textContent=fa(t==='sale'?cTot():pTot())+' تومان'}
+function editSale(id){const s=S.sales.find(x=>x.id===id);
+  open(`<h3 style="margin:0">ویرایش فاکتور ${esc(s.no)}</h3><label>نام خریدار</label><input id="e1" value="${esc(s.buyer.name)}"><label>تلفن خریدار</label><input id="e2" inputmode="tel" value="${esc(s.buyer.phone)}"><label>تعداد هر نشریه (برای حذف یک نشریه، صفر بگذارید)</label>`
+   +s.items.map((i,n)=>`<div class="row" style="margin:6px 0"><span>${esc(i.name)}<br><span class="m">${fa(i.price)} تومان</span></span><input id="eq${n}" class="qi" inputmode="numeric" value="${fa(i.qty)}" onfocus="this.select()"></div>`).join('')
+   +`<div class="btns"><button class="b" onclick="saveSale('${id}')">ذخیره</button><button class="b o" onclick="showInv('${id}')">انصراف</button></div>`)}
+function saveSale(id){const s=S.sales.find(x=>x.id===id),bn=$('#e1').value.trim(),bp=en($('#e2').value);
+  if(!bn||bp.length<7){toast('نام و تلفن خریدار الزامی است.');return}
+  const items=s.items.map((i,n)=>({...i,qty:num($('#eq'+n).value)})).filter(i=>i.qty>0);
+  if(!items.length){toast('حداقل یک نشریه باید بماند. برای حذف کل فاکتور، آن را باطل کنید.');return}
+  const bak=JSON.stringify(s),before={};S.books.forEach(b=>before[b.id]=b.stock);
+  s.items=items;s.total=items.reduce((a,i)=>a+i.qty*i.price,0);s.buyer={name:bn,phone:bp};s.t=Date.now();recalc();
+  if(cash()<0||S.books.some(b=>b.stock<0&&b.stock<before[b.id])){Object.assign(s,JSON.parse(bak));recalc();toast('این تغییر باعث منفی شدن موجودی نشریه یا صندوق می‌شود.');return}
+  save();render();showInv(id);toast('فاکتور اصلاح شد.')}
+function voidSale(id){ask('این فاکتور باطل شود؟ موجودی نشریات و صندوق اصلاح می‌شود.',()=>{const s=S.sales.find(x=>x.id===id);s.void=true;s.t=Date.now();recalc();
+  if(cash()<0){s.void=false;recalc();toast('ابطال این فاکتور صندوق را منفی می‌کند (بخشی از پول آن در خرید مصرف شده است).');return}
+  save();render();showInv(id);toast('فاکتور باطل شد.')})}
 function editBook(id){
   const b=S.books.find(x=>x.id===id)||{name:'',desc:'',price:'',stock:0,min:0};
   open(`<h3 style="margin:0">${id?'ویرایش کتاب':'کتاب جدید'}</h3>
@@ -442,7 +476,7 @@ function saveBook(id){if(id==='0')id=0;
   if(id){const b=S.books.find(x=>x.id===id);b.base=d.stock-(b.stock-b.base);delete d.stock;Object.assign(b,d,{t:Date.now()})}else S.books.push({id:rid('b'),...d,base:d.stock,rs:[],t:Date.now()});
   save();closeM();render();
 }
-function delBook(id){if(!confirm('این کتاب حذف شود؟'))return;S.dead[id]=Date.now();S.books=S.books.filter(x=>x.id!==id);delete cart[id];save();closeM();render()}
+function delBook(id){ask('این کتاب حذف شود؟',()=>{S.dead[id]=Date.now();S.books=S.books.filter(x=>x.id!==id);delete cart[id];save();closeM();render()})}
 function restock(id){
   const b=S.books.find(x=>x.id===id);
   open(`<h3 style="margin:0">شارژ انبار: ${esc(b.name)}</h3><div class="m">موجودی فعلی: ${fa(b.stock)}</div>
@@ -458,7 +492,7 @@ function editStart(){
   open(`<h3 style="margin:0">تنخواه اولیه</h3><label>مبلغ (تومان)</label><input id="f1" inputmode="numeric" value="${S.start}">
   <div class="btns"><button class="b" onclick="S.start=num($('#f1').value);S.startT=Date.now();save();closeM();render()">ذخیره</button><button class="b o" onclick="closeM()">انصراف</button></div>`);
 }
-function resetAll(){if(!confirm('همه کتاب‌ها و فاکتورها پاک شود؟'))return;S={books:[],sales:[],start:0,seq:1,bid:1,seller:S.seller};cart={};save();render()}
+function resetAll(){ask('همه کتاب‌ها و فاکتورها پاک شود؟',()=>{S={books:[],sales:[],start:0,seq:1,bid:1,seller:S.seller};cart={};save();render()})}
 function open(h){$('#sheet').innerHTML=h;$('#modal').classList.add('show')}
 function closeM(){$('#modal').classList.remove('show')}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
