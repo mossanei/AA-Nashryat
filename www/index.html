@@ -104,6 +104,7 @@ details{border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin:6p
 .pltb th{background:#1f5fae;color:#fff;padding:3px 4px;text-align:center;font-weight:600}.pltb td{padding:2px 4px;border-bottom:1px solid #d5dde8;vertical-align:middle}
 .pltb tr:nth-child(even) td{background:#f1f5fb}.pltb td:first-child{text-align:center;width:9%;color:#5c6f86}.pltb td:nth-child(3){width:25%;text-align:left;white-space:nowrap;font-weight:600}
 .plfoot{text-align:center;font-size:.9em;color:#5c6f86;border-top:1px solid #d5dde8;padding-top:6px;margin-top:8px}
+.fg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}.r1{margin-bottom:8px}.fl{display:block;font-size:11px;color:var(--mu);margin:0 0 2px}input.si{height:34px;padding:4px 8px;font-size:13px}
 </style>
 </head>
 <body>
@@ -230,14 +231,14 @@ function invHTML(s,scr){
   <div class="ibl"><b>خریدار:</b> ${esc(b.name)}<br>تلفن: <span dir="ltr">${esc(b.phone)}</span></div>
   <table><tr><th>عنوان</th><th>تعداد</th><th>قیمت</th><th>جمع</th></tr>${s.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${fa(i.qty)}</td><td>${fa(i.price)}</td><td>${fa(i.qty*i.price)}</td></tr>`).join('')}</table>
   <div class="itot">مبلغ قابل پرداخت: ${fa(s.total)} تومان</div>
-  <div class="ibl"><b>فروشنده (مسئول نشریات):</b> ${esc(k.name||'')}${k.unit?'<br>واحد: '+esc(k.unit):''}<br>تلفن: <span dir="ltr">${esc(k.phone||'')}</span><br>شماره کارت: <b dir="ltr">${fmtCard(k.card)}</b> ${scr&&k.card?`<button class="b nocap" style="padding:1px 10px" onclick="copyText('${k.card}','شماره کارت کپی شد')">کپی</button>`:''}${k.sheba?`<br>شماره شبا: <b dir="ltr">${esc(k.sheba)}</b>`:''}</div></div>`;
+  <div class="ibl"><b>فروشنده (${esc(k.role||'مسئول نشریات')}):</b> ${esc(k.name||'')}${k.unit?'<br>واحد: '+esc(k.unit):''}<br>تلفن: <span dir="ltr">${esc(k.phone||'')}</span><br>شماره کارت: <b dir="ltr">${fmtCard(k.card)}</b> ${scr&&k.card?`<button class="b nocap" style="padding:1px 10px" onclick="copyText('${k.card}','شماره کارت کپی شد')">کپی</button>`:''}${k.holder?'<br>به نام: '+esc(k.holder):''}${k.sheba?`<br>شماره شبا: <b dir="ltr">${esc(k.sheba)}</b>`:''}</div></div>`;
 }
 function showInv(id){
   const s=S.sales.find(x=>x.id===id);
   open(invHTML(s,true)+`<div class="btns"><button class="b" onclick="shareText('${id}')">ارسال متن</button><button class="b" onclick="shareImg('${id}')">عکس</button><button class="b" onclick="sharePdf('${id}')">PDF</button>${s.void?'':`<button class="b o" onclick="editSale('${id}')">ویرایش</button><button class="b r" onclick="voidSale('${id}')">ابطال</button>`}<button class="b o" onclick="closeM()">بستن</button></div><p class="m">برای کپی‌شدن شماره کارت در پیام‌رسان، «ارسال متن» را بزنید.</p>`);
 }
 function invText(s){const k=s.seller||{},b=s.buyer||{};
-  return `فاکتور نشریات انجمن الکلی‌های گمنام${k.unit?' - '+k.unit:''}\nشماره ${s.no} | ${s.date}\nخریدار: ${b.name} | ${b.phone}\n`+s.items.map(i=>`- ${i.name} × ${i.qty} = ${i.qty*i.price}`).join('\n')+`\nمبلغ قابل پرداخت: ${s.total} تومان\n\nشماره کارت: ${k.card}\nبه نام: ${k.name}${k.sheba?'\nشبا: '+k.sheba:''}\nتلفن: ${k.phone}`}
+  return `فاکتور نشریات انجمن الکلی‌های گمنام${k.unit?' - '+k.unit:''}\nشماره ${s.no} | ${s.date}\nخریدار: ${b.name} | ${b.phone}\n`+s.items.map(i=>`- ${i.name} × ${i.qty} = ${i.qty*i.price}`).join('\n')+`\nمبلغ قابل پرداخت: ${s.total} تومان\n\nشماره کارت: ${k.card}\nبه نام: ${k.holder||k.name}${k.sheba?'\nشبا: '+k.sheba:''}\nتلفن: ${k.phone}`}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3800)}
 function copyText(t,msg){
   const ok=()=>toast(msg||'کپی شد');
@@ -261,14 +262,13 @@ async function sharePdf(id){const s=S.sales.find(x=>x.id===id)||S.purch.find(x=>
   const w=190,ih=c.height*w/c.width,pdf=new window.jspdf.jsPDF({unit:'mm',format:[210,Math.max(148,ih+20)]});
   pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',10,10,w,ih);outFile(pdf.output('blob'),fname(s,'pdf'),'application/pdf')}
 function vSettings(){const k=S.seller;
-  return `<div class="card"><div class="t">اطلاعات مسئول نشریات (فروشنده)</div><div class="m">در هر فاکتور درج می‌شود.</div>
-  <label>نام و نام خانوادگی</label><input id="s1" value="${esc(k.name)}">
-  <label>شماره تلفن</label><input id="s2" inputmode="tel" value="${esc(k.phone)}">
-  <label>نام واحد (مثلاً گروه صبح نبوت یا کمیته نشریات ناحیه ۸)</label><input id="s6" value="${esc(k.unit||'')}">
-  <label>شماره کارت بانکی (۱۶ رقم)</label><input id="s3" inputmode="numeric" dir="ltr" value="${esc(k.card)}">
-  <label>شماره شبا (اختیاری)</label><input id="s4" dir="ltr" placeholder="IR" value="${esc(k.sheba)}">
-  <label>نشانه فاکتورهای این گوشی (مثلاً الف برای مسئول، ب برای بازو)</label><input id="s5" value="${esc(S.pfx)}">
-  <div class="btns"><button class="b" onclick="saveSeller()">ذخیره</button></div></div>
+  return `<div class="card"><div class="t">اطلاعات مسئول نشریات (فروشنده)</div><div class="m" style="margin-bottom:8px">در هر فاکتور درج می‌شود.</div>
+  <div class="fg2"><div><label class="fl">نام و نام خانوادگی</label><input class="si" id="s1" value="${esc(k.name)}"></div><div><label class="fl">تلفن</label><input class="si" id="s2" inputmode="tel" dir="ltr" style="text-align:right" value="${esc(k.phone)}"></div></div>
+  <div class="r1"><label class="fl">نام واحد</label><input class="si" id="s6" placeholder="مثلاً گروه صبح نبوت یا کمیته نشریات ناحیه ۸" value="${esc(k.unit||'')}"></div>
+  <div class="r1"><label class="fl">سمت</label><input class="si" id="s7" placeholder="مثلاً بازوی نشریات یا مسئول کمیته نشریات ناحیه 8" value="${esc(k.role||'')}"></div>
+  <div class="fg2"><div><label class="fl">شماره کارت (۱۶ رقم)</label><input class="si" id="s3" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="۱۶ رقم" value="${esc(k.card)}"></div><div><label class="fl">نام صاحب حساب</label><input class="si" id="s8" placeholder="نام صاحب کارت" value="${esc(k.holder||'')}"></div></div>
+  <div class="fg2"><div><label class="fl">شماره شبا (اختیاری)</label><input class="si" id="s4" dir="ltr" style="text-align:right" placeholder="IR" value="${esc(k.sheba)}"></div><div><label class="fl">نشانه فاکتورها</label><input class="si" id="s5" placeholder="مثلاً الف" value="${esc(S.pfx)}"></div></div>
+  <div class="btns" style="margin-top:2px"><button class="b" style="flex:1" onclick="saveSeller()">ذخیره</button></div></div>
   <div class="card"><div class="t">فهرست نشریات از اکسل</div><div class="m">ابتدا قالب اکسل را بگیرید و نام، شرح، قیمت، موجودی و حداقل موجودی را پر کنید. بعد فایل را اینجا انتخاب کنید. نشریه هم‌نام به‌روز می‌شود و نشریه جدید اضافه می‌شود.</div>
   <div class="btns"><button class="b o" onclick="tplXlsx()">دریافت قالب اکسل</button><button class="b o" onclick="expList()">خروجی فهرست نشریات</button></div><input type="file" onchange="impXlsx(this)"></div>
   <div class="card"><div class="t">همگام‌سازی با بازوی نشریات</div><div class="m">با «ارسال تغییرات»، فهرست پیام‌رسان‌ها باز می‌شود. طرف مقابل آن را دریافت و «ادغام» می‌کند. فاکتورها و شارژهای هر دو نفر کنار هم ثبت می‌شوند و تکراری ثبت نمی‌شود. اطلاعات فروشنده منتقل نمی‌شود. فایل شامل نام و تلفن خریداران است.</div>
@@ -281,7 +281,7 @@ function saveSeller(){
   if(!$('#s1').value.trim()||!$('#s2').value.trim()){toast('نام و تلفن را وارد کنید.');return}
   if(!/^\d{16}$/.test(card)){toast('شماره کارت باید ۱۶ رقم باشد.');return}
   if(sh&&!/^IR\d{24}$/.test(sh)){toast('شبا باید به شکل IR و ۲۴ رقم باشد.');return}
-  S.pfx=$('#s5').value.trim()||S.pfx;S.seller={name:$('#s1').value.trim(),phone:en2($('#s2').value),unit:$('#s6').value.trim(),card,sheba:sh};save();toast('اطلاعات ذخیره شد.')
+  S.pfx=$('#s5').value.trim()||S.pfx;S.seller={name:$('#s1').value.trim(),phone:en2($('#s2').value),unit:$('#s6').value.trim(),role:$('#s7').value.trim(),holder:$('#s8').value.trim(),card,sheba:sh};save();toast('اطلاعات ذخیره شد.')
 }
 function expStr(code){const d={...S};['seller','pfx','seq','bid','pseq','bk','chg'].forEach(k=>delete d[k]);return JSON.stringify({app:'aa-pub',v:2,code,from:S.pfx,data:d})}
 function nextCode(){const t=new Date(),ds=t.getFullYear()+'.'+String(t.getMonth()+1).padStart(2,'0')+'.'+String(t.getDate()).padStart(2,'0');let n=0;
@@ -351,7 +351,7 @@ function poHTML(o){
   const k=S.seller,rec=o.status==='received',items=rec?o.rec:o.items,tot=rec?o.rtotal:o.total;
   return `<div id="ibox" class="ibox"><div style="text-align:center;font-weight:800;font-size:17px">درخواست خرید نشریات</div><div style="text-align:center;font-size:13px">انجمن الکلی‌های گمنام${k.unit?' | '+esc(k.unit):''}</div>
   <div class="irow"><span>شماره: ${esc(o.no)}</span><span>${esc(o.date)}</span></div>
-  <div class="ibl"><b>درخواست‌کننده (مسئول نشریات):</b> ${esc(o.by||k.name)}<br>تلفن: <span dir="ltr">${esc(k.phone)}</span></div>
+  <div class="ibl"><b>درخواست‌کننده (${esc(k.role||'مسئول نشریات')}):</b> ${esc(o.by||k.name)}<br>تلفن: <span dir="ltr">${esc(k.phone)}</span></div>
   <table><tr><th>عنوان</th><th>تعداد</th><th>قیمت</th><th>جمع</th></tr>${items.map(i=>`<tr><td>${esc(i.name)}</td><td>${fa(i.qty)}</td><td>${fa(i.price)}</td><td>${fa(i.qty*i.price)}</td></tr>`).join('')}</table>
   <div class="itot">جمع کل: ${fa(tot)} تومان</div><div class="ibl">وضعیت: ${rec?'دریافت شده ('+esc(o.rdate)+')':'در انتظار دریافت'}</div></div>`;
 }
@@ -410,7 +410,7 @@ function expXlsx(){if(noX())return;const r=rptData();
 
 const TS=[
 {t:'خوش آمدید',x:'این برنامه موجودی نشریات، فروش، خرید و صندوق را برایتان نگه می‌دارد. در چند دقیقه یاد می‌گیرید چطور از آن استفاده کنید. هر وقت خواستید «خروج» را بزنید. با ورق زدن به چپ و راست یا دکمه‌ها بین مرحله‌ها حرکت کنید.'},
-{t:'اطلاعات خودتان را ثبت کنید',tab:'settings',x:'در تب «تنظیمات» نام، تلفن، نام واحد (مثلاً گروه صبح نبوت یا کمیته نشریات ناحیه 8) و شماره کارت بانکی خود را بنویسید. شماره شبا اختیاری است. این اطلاعات در هر فاکتور برای خریدار درج می‌شود. بدون آن فاکتور صادر نمی‌شود.'},
+{t:'اطلاعات خودتان را ثبت کنید',tab:'settings',x:'در تب «تنظیمات» نام، تلفن، نام واحد (مثلاً گروه صبح نبوت یا کمیته نشریات ناحیه 8) سمت (مثلاً بازوی نشریات)، شماره کارت بانکی و نام صاحب حساب را بنویسید. شماره شبا اختیاری است. اگر بازو هستید و کارت مسئول نشریات را می‌دهید، نام صاحب کارت را حتماً بنویسید. این اطلاعات در هر فاکتور برای خریدار درج می‌شود. بدون آن فاکتور صادر نمی‌شود.'},
 {t:'نشریات را وارد کنید',tab:'books',x:'در تب «نشریات» با «نشریه جدید»، نام، قیمت، موجودی و حداقل موجودی را بنویسید. اگر تعداد زیاد است، در «تنظیمات» قالب اکسل را بگیرید، پر کنید و وارد کنید.'},
 {t:'نقطه سفارش',tab:'books',x:'وقتی موجودی یک نشریه از حداقل موجودی کمتر شود، کارت آن قرمز می‌شود. یعنی وقت خرید است. مثلاً با حداقل ۵، از موجودی ۴ هشدار شروع می‌شود. حداقل موجودی را برای هر نشریه خودتان تعیین می‌کنید.'},
 {t:'ثبت فروش',tab:'sale',x:'در تب «فروش» ابتدا نام و تلفن خریدار را بنویسید (الزامی است). تعداد هر نشریه را با + و − مشخص کنید و «صدور فاکتور» را بزنید. موجودی خودکار کم می‌شود و مبلغ به صندوق اضافه می‌شود. با کادر جستجو بالای لیست، نشریه را سریع پیدا کنید.'},
@@ -462,7 +462,7 @@ function voidSale(id){ask('این فاکتور باطل شود؟ موجودی ن
   save();render();showInv(id);toast('فاکتور باطل شد.')})}
 
 let editS=null,lastP=0;
-const APP_VER='5.1';
+const APP_VER='5.2';
 function fixSeq(){const e=S.pfx.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),r1=new RegExp('^'+e+'-(\\d+)$'),r2=new RegExp('^'+e+'-خ(\\d+)$');let a=0,b=0;
   S.sales.forEach(s=>{const m=r1.exec(String(s.no));if(m)a=Math.max(a,+m[1])});(S.purch||[]).forEach(o=>{const m=r2.exec(String(o.no));if(m)b=Math.max(b,+m[1])});
   S.seq=Math.max(S.seq||1,a+1);S.pseq=Math.max(S.pseq||1,b+1)}
